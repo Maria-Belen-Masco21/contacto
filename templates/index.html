@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1><VAr>CONTACTOS</VAr></h1>
+        <p>Gestiona tu lista de contactos fácilmente</p>
+    </header>
+
+    <div class="form-card">
+        <h2>➕ Nuevo Contacto</h2>
+        <form action="/agregar" method="POST">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" required>
+                </div>
+                <div class="field">
+                    <label for="correo">Correo</label>
+                    <input type="email" id="correo" name="correo" placeholder="juan@correo.com" required>
+                </div>
+                <div class="field">
+                    <label for="celular">Celular</label>
+                    <input type="text" id="celular" name="celular" placeholder="555-0000" required>
+                </div>
+                <button type="submit" class="btn-agregar">Guardar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="tabla-header">
+        <h2>Lista de contactos</h2>
+        <span class="badge">{{ contactos|length }} registro(s)</span>
+    </div>
+
+    {% if contactos %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Celular</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in contactos %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.nombre }}</td>
+                <td>{{ c.correo }}</td>
+                <td>{{ c.celular }}</td>
+                <td>
+                    <div class="actions">
+                        <a href="/editar/{{ c.id }}" class="btn-editar">✏️ Editar</a>
+                        <a href="/eliminar/{{ c.id }}" class="btn-eliminar">🗑 Eliminar</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty"> No hay contactos aún. ¡Agrega el primero!</div>
+    {% endif %}
+
+</div>
+</body>
+</html>
